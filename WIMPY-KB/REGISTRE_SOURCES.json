@@ -1,0 +1,142 @@
+[
+  {
+    "id": "SRC-01",
+    "name": "BEYN - Page d'accueil officielle",
+    "url": "https://beyn.io/",
+    "nature": "Site institutionnel primaire",
+    "date": "2026-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_home.md"
+  },
+  {
+    "id": "SRC-02",
+    "name": "BEYN - À propos (Histoire, Valeurs, CEO, Chiffres 2025)",
+    "url": "https://beyn.io/a-propos/",
+    "nature": "Page institutionnelle primaire",
+    "date": "2026-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_a-propos.md"
+  },
+  {
+    "id": "SRC-03",
+    "name": "BEYN - Retail Banking (SELA)",
+    "url": "https://beyn.io/retail-banking/",
+    "nature": "Documentation produit officielle",
+    "date": "2026-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_retail-banking.md"
+  },
+  {
+    "id": "SRC-04",
+    "name": "BEYN - Corporate Banking (KANTARA)",
+    "url": "https://beyn.io/corporate-banking/",
+    "nature": "Documentation produit officielle",
+    "date": "2026-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_corporate-banking.md"
+  },
+  {
+    "id": "SRC-05",
+    "name": "BEYN - Mobile Payment (WIMPAY)",
+    "url": "https://beyn.io/mobile-payment/",
+    "nature": "Documentation produit officielle",
+    "date": "2026-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_mobile-payment.md"
+  },
+  {
+    "id": "SRC-06",
+    "name": "BEYN - Contact, Carrières, CGU & Confidentialité",
+    "url": "https://beyn.io/privacy-policy/",
+    "nature": "Pages légales et RH officielles",
+    "date": "2026-07-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/beyn_privacy-policy.md"
+  },
+  {
+    "id": "SRC-07",
+    "name": "BNA - Wimpay-BNA Intrabancaire (Présentation & FAQ)",
+    "url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "nature": "Documentation bancaire officielle",
+    "date": "2025-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "local_cache": "raw_sources/bna_wimpay_intra.md"
+  },
+  {
+    "id": "SRC-08",
+    "name": "BNA - Wimpay-BNA Interbancaire (WIMPAY DZ BNA)",
+    "url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "nature": "Documentation bancaire officielle (Tarifs, Plafonds, FAQ)",
+    "date": "2025-07-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "local_cache": "raw_sources/bna_wimpay_inter.md"
+  },
+  {
+    "id": "SRC-09",
+    "name": "BNA - Wimpay-BNA PRO/Store & Marchand/Caissier",
+    "url": "https://www.bna.dz/prowimpay-bna-marchand/",
+    "nature": "Documentation bancaire officielle Commerçants",
+    "date": "2025-08-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "local_cache": "raw_sources/bna_wimpay_marchand.md"
+  },
+  {
+    "id": "SRC-10",
+    "name": "BNA - KYC, Confidentialité & Guide Fraude Internet",
+    "url": "https://www.bna.dz/kyc/",
+    "nature": "Documentation réglementaire & sécurité BNA",
+    "date": "2025-05-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "local_cache": "raw_sources/bna_kyc.md"
+  },
+  {
+    "id": "SRC-11",
+    "name": "BDL - Wimpay-BDL (Éligibilité, Tarification, Plafond)",
+    "url": "https://www.bdl.dz/wimpay-bdl/",
+    "nature": "Documentation bancaire officielle BDL",
+    "date": "2024-01-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle BDL)",
+    "local_cache": "raw_sources/bdl_wimpay.md"
+  },
+  {
+    "id": "SRC-12",
+    "name": "GIE Monétique - Présentation & Liste des 19 membres",
+    "url": "https://www.giemonetique.dz/qui-sommes-nous/gie-monetique/",
+    "nature": "Site institutionnel régulateur monétique",
+    "date": "2018-02-01",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Source primaire officielle)",
+    "local_cache": "raw_sources/gie_apropos.md"
+  },
+  {
+    "id": "SRC-13",
+    "name": "Banque d'Algérie - Loi 23-09, Règlements 25-02/25-03 & Instruction 06-2025",
+    "url": "https://www.bank-of-algeria.dz/",
+    "nature": "Textes législatifs et réglementaires",
+    "date": "2025-08-17",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Autorité monétaire officielle)",
+    "local_cache": "Synthèse vérifiée via recherche web officielle"
+  },
+  {
+    "id": "SRC-14",
+    "name": "JORADP - Lois 18-05, 18-07, 25-11, 09-03, 05-01",
+    "url": "https://www.joradp.dz/",
+    "nature": "Journal Officiel de la République Algérienne",
+    "date": "2025-07-24",
+    "verification_date": "2026-11-30",
+    "reliability": "Haute (Textes législatifs officiels)",
+    "local_cache": "Synthèse vérifiée via recherche web officielle"
+  }
+]

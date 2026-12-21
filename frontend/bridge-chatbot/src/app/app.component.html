@@ -1,0 +1,231 @@
+<div class="shell">
+  <!-- Left glass sidebar (Figma Bridge Navigation) -->
+  <aside class="nav-sidebar">
+    <div class="brand-row">
+      <div class="brand-lockup">
+        <svg class="brand-diamond" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
+          <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
+        </svg>
+        <span class="brand-name"><strong>Retail</strong>Banking</span>
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+    <p class="nav-section">Général</p>
+    <nav class="nav-list">
+      <a class="nav-item active" href="javascript:void(0)">
+        <span class="nav-indicator"></span>
+        <span>Assistant</span>
+      </a>
+      <a class="nav-item" href="javascript:void(0)"><span>Comptes &amp; Cartes</span></a>
+      <a class="nav-item" href="javascript:void(0)"><span>Virements</span></a>
+      <a class="nav-item" href="javascript:void(0)"><span>Historique</span></a>
+    </nav>
+  </aside>
+
+  <!-- Main right column -->
+  <main class="main-col">
+    <!-- Top navbar -->
+    <header class="topbar">
+      <div class="breadcrumbs">
+        <span>Messagerie</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" title="Afficher/Masquer les conversations" (click)="showConversations = !showConversations">
+          ☰
+        </button>
+        <div class="avatar-pill">LD</div>
+      </div>
+    </header>
+
+    <!-- Panels -->
+    <div class="panels">
+      <!-- Conversations panel (Figma W01/W02) -->
+      @if (showConversations) {
+        <section class="conv-panel">
+          <div class="conv-head">
+            <div class="conv-title-row">
+              <h2>Conversations</h2>
+            </div>
+            <button class="new-chat-btn" (click)="startNewChat()">+ Nouvelle discussion</button>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Rechercher"
+              [(ngModel)]="searchTerm"
+            />
+          </div>
+
+          <div class="conv-list">
+            @if (hasMessages) {
+              <p class="conv-group-label">En cours</p>
+              <div class="conv-item active-conv">
+                <div class="conv-avatar-bot">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3L21 12L12 21L3 12L12 3Z" stroke="#3965d1" stroke-width="2.2" />
+                    <circle cx="7" cy="12" r="1.8" fill="#3965d1" />
+                    <circle cx="17" cy="12" r="1.8" fill="#3965d1" />
+                  </svg>
+                </div>
+                <div class="conv-text">
+                  <div class="conv-name">{{ messages[0].text }}</div>
+                  <div class="conv-status"><span class="status-dot"></span> Avec l'assistant</div>
+                </div>
+              </div>
+            }
+
+            <p class="conv-group-label">Précédentes</p>
+            @for (item of archivedConversations; track item.title) {
+              <div class="conv-item">
+                <div class="conv-avatar-initials">{{ item.initials }}</div>
+                <div class="conv-text">
+                  <div class="conv-name">{{ item.title }}</div>
+                  <div class="conv-meta">{{ item.meta }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Messaging panel -->
+      <section class="chat-panel">
+        @if (!hasMessages) {
+          <!-- V3 W01: Start state (greeting, centered composer, suggestion chips) -->
+          <div class="empty-state">
+            <div class="empty-col">
+              <div class="brand-mark-lg" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.1" stroke-linejoin="round" />
+                  <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
+                  <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
+                </svg>
+              </div>
+              <h1 class="greeting">Bonjour {{ userName }}</h1>
+              <p class="subtitle">
+                Posez vos questions avec vos propres mots (français, darija ou arabizi). L'assistant répond en lecture seule et vous guide.
+              </p>
+
+              <form class="composer composer-centered" (ngSubmit)="sendMessage()">
+                <button type="button" class="attach-btn" title="Pièce jointe (bientôt)">+</button>
+                <input
+                  type="text"
+                  class="composer-input"
+                  placeholder="Écrivez votre question..."
+                  [(ngModel)]="draft"
+                  name="draft"
+                />
+                <button type="submit" class="send-btn" [disabled]="!draft.trim() || loading">↑</button>
+              </form>
+
+              <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
+
+              <div class="chips">
+                @for (chip of suggestions; track chip) {
+                  <button type="button" class="chip" (click)="sendMessage(chip)">
+                    {{ chip }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        } @else {
+          <!-- V3 W02 / W03: Active thread -->
+          <div class="chat-header">
+            <div class="chat-who">
+              <div class="brand-mark-sm" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.2" />
+                  <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
+                  <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
+                </svg>
+              </div>
+              <div>
+                <div class="assistant-title">Assistant</div>
+                <div class="assistant-sub">Réponses en lecture seule</div>
+              </div>
+            </div>
+            <div class="chat-status-pill">
+              <span class="status-dot"></span>
+              Avec l'assistant
+            </div>
+          </div>
+
+          <div class="thread">
+            <div class="thread-col">
+              @for (msg of messages; track $index) {
+                @if (msg.role === 'user') {
+                  <div class="msg-row msg-user">
+                    <div class="bubble-user">{{ msg.text }}</div>
+                    <div class="msg-time">{{ msg.time }}</div>
+                  </div>
+                } @else {
+                  <div class="msg-row msg-assistant">
+                    <div class="assistant-meta">
+                      <span class="assistant-label">Assistant</span>
+                      <span class="msg-time">{{ msg.time }}</span>
+                      @if (msg.piiMasked) {
+                        <span class="pii-tag">Données sensibles masquées</span>
+                      }
+                    </div>
+                    <p class="assistant-text">{{ msg.text }}</p>
+
+                    <!-- Figma W02: Read-only Data Card -->
+                    @if (msg.dataCard) {
+                      <div class="data-card">
+                        <div class="data-label">{{ msg.dataCard.label }}</div>
+                        <div class="data-value">{{ msg.dataCard.value }}</div>
+                        <div class="data-sub">{{ msg.dataCard.subtitle }}</div>
+
+                        @if (msg.dataCard.breakdown?.length) {
+                          <div class="breakdown">
+                            @for (b of msg.dataCard.breakdown; track b.name) {
+                              <div class="breakdown-row">
+                                <span>{{ b.name }}</span>
+                                <strong>{{ b.amount }}</strong>
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    }
+
+                    <!-- Figma W03: Redirect CTA -->
+                    @if (msg.actionCta) {
+                      <button type="button" class="cta-btn" (click)="handleCta(msg.actionCta!)">
+                        {{ msg.actionCta.label }}
+                      </button>
+                    }
+                  </div>
+                }
+              }
+
+              @if (loading) {
+                <div class="msg-row msg-assistant">
+                  <div class="typing">Recherche dans la base Bridge…</div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" (ngSubmit)="sendMessage()">
+              <button type="button" class="attach-btn" title="Pièce jointe (bientôt)">+</button>
+              <input
+                type="text"
+                class="composer-input"
+                placeholder="Écrivez votre question..."
+                [(ngModel)]="draft"
+                name="draft"
+              />
+              <button type="submit" class="send-btn" [disabled]="!draft.trim() || loading">↑</button>
+            </form>
+            <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
+          </div>
+        }
+      </section>
+    </div>
+  </main>
+</div>

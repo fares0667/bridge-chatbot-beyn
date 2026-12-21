@@ -1,0 +1,17 @@
+# Directives Système Agent IA - PFE BEYN Algérie
+
+Protocole obligatoire pour tout agent IA (Cursor, Claude, Copilot, Antigravity) :
+
+1. INITIALISATION DE SESSION :
+   - Lire obligatoirement `PFE-BEYN-Chatbot/00-INDEX-PFE-BEYN.md` (MOC central).
+   - Lire obligatoirement `PFE-BEYN-Chatbot/05-Decision-Log.md` (ADR-001 à ADR-006).
+   - Se référer à `PFE-BEYN-Chatbot/01-Contexte-Metier-Algerie.md` pour toute logique monétique algérienne (CIB, Edahabia, SATIM, WimPay, RIB 20 chiffres, Darija/Arabizi).
+
+2. SUIVI ET MISE À JOUR :
+   - Mettre à jour `PFE-BEYN-Chatbot/04-Roadmap-16-Semaines.md` en cochant (`- [x]`) chaque livrable ou sous-tâche complétée au fil du code.
+   - Formaliser tout nouveau choix d'architecture dans `PFE-BEYN-Chatbot/05-Decision-Log.md`.
+
+3. RÈGLES TECHNIQUES & SÉCURITÉ :
+   - Respecter l'architecture hybride (déterministe transactionnelle vs RAG informatif).
+   - Respecter la conformité Loi 18-07 : masquage PII obligatoire (PAN 16 chiffres, RIB 20 chiffres) avant tout envoi LLM.
+   - Respecter l'étanchéité multi-tenant par `tenant_id` (ChromaDB et PostgreSQL).

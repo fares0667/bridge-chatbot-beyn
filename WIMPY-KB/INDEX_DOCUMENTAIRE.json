@@ -1,0 +1,922 @@
+[
+  {
+    "id": "BEYN-001",
+    "title": "Présentation générale et identité de BEYN (ex-AeBS)",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Page À propos",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-002",
+    "title": "Direction, gouvernance et équipe dirigeante publiquement identifiée",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - À propos & Carrières",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-003",
+    "title": "Implantations géographiques et coordonnées officielles de BEYN",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Page Contact",
+    "source_url": "https://beyn.io/contact/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-004",
+    "title": "Mission, vision et les cinq valeurs fondamentales de BEYN",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Page À propos",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-005",
+    "title": "Historique et chronologie des jalons de BEYN (2004-2025)",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Chronologie officielle",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-006",
+    "title": "Catalogue des solutions BEYN : SELA (Retail Banking)",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Retail Banking",
+    "source_url": "https://beyn.io/retail-banking/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-007",
+    "title": "Catalogue des solutions BEYN : KANTARA (Corporate Banking)",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Corporate Banking",
+    "source_url": "https://beyn.io/corporate-banking/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-008",
+    "title": "Catalogue des solutions BEYN : Mobile Payment (WIMPAY)",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Mobile Payment",
+    "source_url": "https://beyn.io/mobile-payment/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-009",
+    "title": "Distinctions, sécurité de l'information et démarche de conformité de BEYN",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN & Presse économique (Africa24, Emploitic)",
+    "source_url": "https://beyn.io/privacy-policy/",
+    "reliability": "Moyenne à Haute (Recoupement source officielle et presse)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "BEYN-010",
+    "title": "Statut juridique du site beyn.io et droit applicable",
+    "category": "BEYN - Entreprise et Organisation",
+    "source_name": "Site officiel BEYN - Conditions d'utilisation",
+    "source_url": "https://beyn.io/conditions-dutilisation/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-001",
+    "title": "Présentation générale de WIMPAY et modèle en marque blanche",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "BEYN & BNA - Pages officielles Wimpay",
+    "source_url": "https://beyn.io/mobile-payment/",
+    "reliability": "Haute (Sources primaires officielles)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-002",
+    "title": "WIMPAY-BNA Intrabancaire : Éligibilité et fonctionnalités",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-003",
+    "title": "WIMPAY-BNA : Les 3 procédures officielles d'inscription et d'activation",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-004",
+    "title": "WIMPAY-BNA Interbancaire (WIMPAY DZ BNA) : Fonctionnement, tarifs et plafonds",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-005",
+    "title": "WIMPAY-BNA PRO/Store, Marchand et Caissier (Offre Professionnels)",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/prowimpay-bna-marchand/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-006",
+    "title": "WIMPAY-BDL : Éligibilité, souscription, tarifs et plafond",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque de Développement Local (BDL)",
+    "source_url": "https://www.bdl.dz/wimpay-bdl/",
+    "reliability": "Haute (Source primaire officielle BDL)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-007",
+    "title": "Autres déclinaisons bancaires confirmées : BEA, CPA, CNEP et Al Salam Bank",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Stores officiels & sites institutionnels BEA/CPA/CNEP/Al Salam",
+    "source_url": "https://play.google.com/store/apps/",
+    "reliability": "Haute pour l'existence des apps / Non publié pour tarifs exacts hors BNA-BDL",
+    "status": "Confirmé (existence) / Partiellement vérifié (tarifs spécifiques)",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-008",
+    "title": "Compatibilité technique, prérequis matériels et sécurité d'accès Wimpay",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "BNA & BDL - Prérequis techniques Wimpay",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "WMP-009",
+    "title": "Gestion du compte, historique, remboursements et réclamations",
+    "category": "Wimpay - Fonctionnalités et Utilisation",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-001",
+    "title": "Distinction méthodologique : Partenaires confirmés vs Acteurs de l'écosystème",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "Site officiel BEYN",
+    "source_url": "https://beyn.io/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-002",
+    "title": "Partenaire confirmé : Banque Nationale d'Algérie (BNA)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "BNA & BEYN (Pages officielles)",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Sources primaires officielles)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-003",
+    "title": "Partenaire confirmé : Banque de Développement Local (BDL)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "Banque de Développement Local (BDL)",
+    "source_url": "https://www.bdl.dz/wimpay-bdl/",
+    "reliability": "Haute (Source primaire officielle BDL)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-004",
+    "title": "Partenaire confirmé : Banque Extérieure d'Algérie (BEA)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "BEA & Stores mobiles officiels (Google Play / App Store)",
+    "source_url": "https://www.bea.dz/",
+    "reliability": "Haute (Stores officiels avec identifiant com.beyn.*)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-005",
+    "title": "Partenaire confirmé : Crédit Populaire d'Algérie (CPA)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "Site officiel BEYN & Google Play / App Store",
+    "source_url": "https://beyn.io/",
+    "reliability": "Haute (Source primaire officielle BEYN)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-006",
+    "title": "Partenaire confirmé : Al Salam Bank Algérie",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "BEYN (beyn.io) & Al Salam Bank Algeria",
+    "source_url": "https://www.alsalamalgeria.com/",
+    "reliability": "Haute (Sources primaires officielles)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-007",
+    "title": "Partenaire confirmé : CNEP-Banque (Caisse Nationale d'Épargne et de Prévoyance)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "Stores mobiles officiels & CNEP-Banque",
+    "source_url": "https://www.cnepbanque.dz/",
+    "reliability": "Haute (Stores officiels)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "PRT-008",
+    "title": "Autres partenaires et écosystème d'innovation (SGLF, 14 institutions, Leancubator)",
+    "category": "Partenaires et Collaborateurs",
+    "source_name": "Site officiel BEYN & Leancubator",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute (Observation directe sans extrapolation)",
+    "status": "Partiellement vérifié (logos non nommés textuellement)",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-001",
+    "title": "GIE Monétique : Rôle, composition (19 membres) et missions statutaires",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "GIE Monétique (Site officiel)",
+    "source_url": "https://www.giemonetique.dz/qui-sommes-nous/gie-monetique/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-002",
+    "title": "SATIM et le Switch Mobile National (DZ Mob Pay)",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "BNA / GIE Monétique / Presse économique",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Sources officielles recoupées)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-003",
+    "title": "Banque d'Algérie : Autorité monétaire et régulateur suprême",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Institution officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-004",
+    "title": "Carte CIB, Carte Edahabia (Algérie Poste) et interopérabilité",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "GIE Monétique / BNA / Algérie Poste",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute (Fait établi et vérifié)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-005",
+    "title": "Structure normalisée du RIB et de l'IBAN algérien (20 et 24 caractères)",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "Norme interbancaire Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Norme bancaire algérienne)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "ECO-006",
+    "title": "Acteurs parallèles de l'écosystème (à ne pas confondre avec Wimpay / BEYN)",
+    "category": "Écosystème Financier Algérien",
+    "source_name": "GIE Monétique & Sites bancaires DZ",
+    "source_url": "https://www.giemonetique.dz/",
+    "reliability": "Haute (Recoupement stores et sites officiels)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-001",
+    "title": "Loi n° 23-09 du 21 juin 2023 (Loi Monétaire et Bancaire)",
+    "category": "Réglementation Algérienne",
+    "source_name": "Banque d'Algérie / Journal Officiel (JORADP)",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Texte législatif officiel en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-002",
+    "title": "Règlement Banque d'Algérie n° 25-02 du 14 avril 2025 (Agrément et exercice des PSP)",
+    "category": "Réglementation Algérienne",
+    "source_name": "Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Règlement officiel en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-003",
+    "title": "Instruction Banque d'Algérie n° 06-2025 du 17 août 2025 (Comptes de paiement à 3 niveaux)",
+    "category": "Réglementation Algérienne",
+    "source_name": "Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Instruction officielle en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-004",
+    "title": "Règlement Banque d'Algérie n° 25-03 du 14 avril 2025 (Protection de la clientèle)",
+    "category": "Réglementation Algérienne",
+    "source_name": "Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute (Règlement officiel en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-005",
+    "title": "Loi n° 18-07 du 10 juin 2018 et Loi n° 25-11 du 24 juillet 2025 (Protection des données & ANPDP)",
+    "category": "Réglementation Algérienne",
+    "source_name": "Journal Officiel (JORADP n° 34/2018 & n° 48/2025)",
+    "source_url": "https://www.joradp.dz/",
+    "reliability": "Haute (Textes législatifs officiels en vigueur)",
+    "status": "En vigueur (18-07 modifiée par 25-11)",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-006",
+    "title": "Loi n° 18-05 du 10 mai 2018 (Commerce électronique) et Loi n° 09-03 (Consommateur)",
+    "category": "Réglementation Algérienne",
+    "source_name": "ARPCE / Journal Officiel (JORADP)",
+    "source_url": "https://www.arpce.dz/",
+    "reliability": "Haute (Lois officielles en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "REG-007",
+    "title": "Loi n° 05-01 (LCB-FT) et obligations KYC des banques algériennes",
+    "category": "Réglementation Algérienne",
+    "source_name": "Banque d'Algérie & BNA (Page KYC)",
+    "source_url": "https://www.bna.dz/kyc/",
+    "reliability": "Haute (Sources officielles en vigueur)",
+    "status": "En vigueur",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "SEC-001",
+    "title": "Mécanismes de sécurité intégrés dans Wimpay (Biométrie, PIN, OTP, Switch SATIM)",
+    "category": "Sécurité et Confidentialité",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "SEC-002",
+    "title": "Politique de confidentialité de BEYN (beyn.io) et conformité Loi 18-07",
+    "category": "Sécurité et Confidentialité",
+    "source_name": "Site officiel BEYN - Politique de Confidentialité",
+    "source_url": "https://beyn.io/privacy-policy/",
+    "reliability": "Haute (Source primaire officielle)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "SEC-003",
+    "title": "Politique de protection des données personnelles bancaires (exemple officiel BNA)",
+    "category": "Sécurité et Confidentialité",
+    "source_name": "Banque Nationale d'Algérie (BNA)",
+    "source_url": "https://www.bna.dz/politique-de-protection-des-donnees-a-caractere-personnel/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "SEC-004",
+    "title": "Prévention contre la fraude, le phishing et l'ingénierie sociale",
+    "category": "Sécurité et Confidentialité",
+    "source_name": "BNA - Guide Prévention Fraude Internet",
+    "source_url": "https://www.bna.dz/wp-content/uploads/2025/05/Fraude-et-lescroquerie-via-Internet-V25-05-FR.pdf",
+    "reliability": "Haute (Publication officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-001",
+    "title": "Cas pratique 1 : Impossible de se connecter à Wimpay",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA / BDL - Documentation officielle Wimpay",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Procédure basée sur les prérequis officiels)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-002",
+    "title": "Cas pratique 2 : Code OTP non reçu par SMS lors de l'inscription ou transaction",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA - Parcours inscription & KYC",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute (Basé sur les parcours officiels BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-003",
+    "title": "Cas pratique 3 : Transaction en attente, débitée mais non confirmée chez le commerçant",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA - FAQ Wimpay Interbancaire & Marchand",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Source primaire officielle BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-004",
+    "title": "Cas pratique 4 : Téléphone perdu ou volé avec l'application Wimpay installée",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA & Pratiques de sécurité bancaire",
+    "source_url": "https://www.bna.dz/contact/",
+    "reliability": "Haute (Canaux d'urgence officiels vérifiés)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-005",
+    "title": "Cas pratique 5 : Application qui plante, ne fonctionne plus ou erreur de scan QR Code",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA - FAQ & Support technique mobile",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-006",
+    "title": "Cas pratique 6 : Modification des informations personnelles (téléphone, email, pièce d'identité)",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "BNA - Page KYC & FAQ Wimpay",
+    "source_url": "https://www.bna.dz/kyc/",
+    "reliability": "Haute (Sources primaires officielles BNA)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "AST-007",
+    "title": "Annuaire officiel des canaux d'assistance et réclamations (BNA, CPA, BDL, BEA, BEYN)",
+    "category": "Assistance et Résolution des Problèmes",
+    "source_name": "Sites officiels BNA, CPA, BDL, BEA, BEYN",
+    "source_url": "https://www.bna.dz/contact/",
+    "reliability": "Haute (Coordonnées officielles vérifiées)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "TEC-001",
+    "title": "Architecture technique du paiement mobile QR Code (Statique vs Dynamique) et Switch SATIM",
+    "category": "Documentation Technique",
+    "source_name": "BNA, BDL & BEYN Documentation publique",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute (Synthèse technique vérifiée)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "TEC-002",
+    "title": "Spécifications d'intégration RAG et garde-fous pour le chatbot WIMPY",
+    "category": "Documentation Technique",
+    "source_name": "Spécification Architecture WIMPY PFE BEYN",
+    "source_url": "https://beyn.io/privacy-policy/",
+    "reliability": "Haute (Spécification technique du projet)",
+    "status": "Confirmé",
+    "relevance_wimpy": "Fondamentale (Connaissance domaine)"
+  },
+  {
+    "id": "FAQ-001",
+    "title": "Qu'est-ce que l'entreprise BEYN ?",
+    "category": "FAQ - 01. Présentation de BEYN",
+    "source_name": "Site officiel BEYN",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-002",
+    "title": "Qui dirige BEYN et où se situe son siège ?",
+    "category": "FAQ - 01. Présentation de BEYN",
+    "source_name": "Site officiel BEYN",
+    "source_url": "https://beyn.io/contact/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-003",
+    "title": "BEYN est-elle une banque ou un prestataire technologique ?",
+    "category": "FAQ - 01. Présentation de BEYN",
+    "source_name": "Site officiel BEYN - CGU",
+    "source_url": "https://beyn.io/conditions-dutilisation/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-004",
+    "title": "Quelles sont les principales solutions développées par BEYN ?",
+    "category": "FAQ - 01. Présentation de BEYN",
+    "source_name": "Site officiel BEYN",
+    "source_url": "https://beyn.io/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-005",
+    "title": "Quelles sont les distinctions et valeurs de BEYN ?",
+    "category": "FAQ - 01. Présentation de BEYN",
+    "source_name": "Site officiel BEYN & Presse",
+    "source_url": "https://beyn.io/a-propos/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-006",
+    "title": "Qu'est-ce que l'application Wimpay ?",
+    "category": "FAQ - 02. Présentation de Wimpay",
+    "source_name": "BEYN & BNA",
+    "source_url": "https://beyn.io/mobile-payment/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-007",
+    "title": "Quelle est la différence entre Wimpay intrabancaire et Wimpay interbancaire (DZ Mob Pay) ?",
+    "category": "FAQ - 02. Présentation de Wimpay",
+    "source_name": "BNA - FAQ Wimpay Interbancaire",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-008",
+    "title": "Quelles sont les versions de Wimpay pour les commerçants et professionnels ?",
+    "category": "FAQ - 02. Présentation de Wimpay",
+    "source_name": "BNA - Wimpay Marchand",
+    "source_url": "https://www.bna.dz/prowimpay-bna-marchand/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-009",
+    "title": "Qui peut s'inscrire à Wimpay (conditions d'éligibilité) ?",
+    "category": "FAQ - 03. Inscription",
+    "source_name": "BNA & BDL",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-010",
+    "title": "Comment s'inscrire à Wimpay-BNA avec une carte CIB ?",
+    "category": "FAQ - 03. Inscription",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-011",
+    "title": "Comment s'inscrire à Wimpay-BNA Interbancaire et Wimpay-BDL ?",
+    "category": "FAQ - 03. Inscription",
+    "source_name": "BNA & BDL",
+    "source_url": "https://www.bdl.dz/wimpay-bdl/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-012",
+    "title": "Quels identifiants utiliser pour se connecter à Wimpay ?",
+    "category": "FAQ - 04. Connexion",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-013",
+    "title": "Puis-je connecter mon compte Wimpay sur plusieurs téléphones ou avec plusieurs numéros ?",
+    "category": "FAQ - 04. Connexion",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-014",
+    "title": "Comment consulter mon solde et mon historique sur Wimpay ?",
+    "category": "FAQ - 05. Gestion du compte",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-015",
+    "title": "Comment changer mon numéro de téléphone ou mon email lié à Wimpay ?",
+    "category": "FAQ - 05. Gestion du compte",
+    "source_name": "BNA - KYC",
+    "source_url": "https://www.bna.dz/kyc/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-016",
+    "title": "Comment payer un achat chez un commerçant avec Wimpay ?",
+    "category": "FAQ - 06. Paiements",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-017",
+    "title": "Quelles factures et services peut-on payer avec Wimpay-BNA ?",
+    "category": "FAQ - 06. Paiements",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-018",
+    "title": "Comment effectuer un transfert d'argent vers un autre utilisateur sur Wimpay ?",
+    "category": "FAQ - 07. Transferts",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-019",
+    "title": "Les professionnels et entreprises peuvent-ils envoyer des transferts avec Wimpay-BDL ?",
+    "category": "FAQ - 07. Transferts",
+    "source_name": "BDL",
+    "source_url": "https://www.bdl.dz/wimpay-bdl/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-020",
+    "title": "Que faire si mon compte a été débité mais que le commerçant n'a pas reçu le paiement ?",
+    "category": "FAQ - 08. Transactions échouées",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-021",
+    "title": "Est-il possible d'obtenir un remboursement sur un paiement Wimpay ?",
+    "category": "FAQ - 09. Remboursements",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/prowimpay-bna-marchand/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-022",
+    "title": "Comment les transactions Wimpay sont-elles sécurisées ?",
+    "category": "FAQ - 10. Sécurité",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-023",
+    "title": "Que faire en cas de perte ou de vol de mon téléphone contenant Wimpay ?",
+    "category": "FAQ - 10. Sécurité",
+    "source_name": "BNA & Sécurité bancaire",
+    "source_url": "https://www.bna.dz/contact/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-024",
+    "title": "Comment mes données personnelles sont-elles protégées sur Wimpay et chez BEYN ?",
+    "category": "FAQ - 11. Confidentialité",
+    "source_name": "BNA & BEYN Politiques de confidentialité",
+    "source_url": "https://www.bna.dz/politique-de-protection-des-donnees-a-caractere-personnel/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-025",
+    "title": "Combien coûte l'abonnement et l'utilisation de Wimpay-BNA ?",
+    "category": "FAQ - 12. Tarification",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-026",
+    "title": "Combien coûte Wimpay-BDL ?",
+    "category": "FAQ - 12. Tarification",
+    "source_name": "BDL",
+    "source_url": "https://www.bdl.dz/wimpay-bdl/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-027",
+    "title": "Quels sont les tarifs exacts de Wimpay BEA, CPA, CNEP et Al Salam Bank ?",
+    "category": "FAQ - 12. Tarification",
+    "source_name": "Politique de transparence WIMPY",
+    "source_url": "https://www.cpa-bank.dz/",
+    "reliability": "Haute (Absence de fabrication de données)",
+    "status": "Information spécifique non publiée publiquement",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-028",
+    "title": "Quel est le plafond de paiement et de transfert sur Wimpay ?",
+    "category": "FAQ - 13. Plafonds",
+    "source_name": "BNA & BDL",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-029",
+    "title": "Quelles banques algériennes proposent Wimpay ?",
+    "category": "FAQ - 14. Partenaires",
+    "source_name": "BEYN & Stores officiels",
+    "source_url": "https://beyn.io/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-030",
+    "title": "Comment contacter le service client pour un problème Wimpay ?",
+    "category": "FAQ - 15. Assistance",
+    "source_name": "BNA & CPA",
+    "source_url": "https://www.bna.dz/contact/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-031",
+    "title": "Pourquoi je ne reçois pas le code OTP par SMS ?",
+    "category": "FAQ - 16. Problèmes techniques",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/particulier-wimpay-bna/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-032",
+    "title": "Que faire si l'application Wimpay ne scanne pas le QR Code ou plante ?",
+    "category": "FAQ - 16. Problèmes techniques",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-033",
+    "title": "Comment déposer une réclamation officielle suite à un incident sur Wimpay ?",
+    "category": "FAQ - 17. Réclamations",
+    "source_name": "BNA & Banque d'Algérie",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-034",
+    "title": "Quels sont les plafonds réglementaires des comptes de paiement PSP en Algérie (Instruction 06-2025) ?",
+    "category": "FAQ - 18. Réglementation",
+    "source_name": "Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute",
+    "status": "En vigueur",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-035",
+    "title": "Quel est le rôle du GIE Monétique et de la SATIM dans les paiements mobiles ?",
+    "category": "FAQ - 18. Réglementation",
+    "source_name": "GIE Monétique",
+    "source_url": "https://www.giemonetique.dz/qui-sommes-nous/gie-monetique/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-036",
+    "title": "Comment une banque ou institution financière peut-elle demander une démo à BEYN ?",
+    "category": "FAQ - 19. Questions commerciales",
+    "source_name": "Site officiel BEYN",
+    "source_url": "https://beyn.io/contact/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-037",
+    "title": "Comment un commerçant algérien peut-il accepter les paiements Wimpay ?",
+    "category": "FAQ - 19. Questions commerciales",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/prowimpay-bna-marchand/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-038",
+    "title": "Wimpay fonctionne-t-elle 24h/24 et 7j/7 ?",
+    "category": "FAQ - 20. Questions générales",
+    "source_name": "BNA",
+    "source_url": "https://www.bna.dz/wimpay-bna-interbancaire/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  },
+  {
+    "id": "FAQ-039",
+    "title": "Combien de chiffres contient un RIB algérien et quelle est sa structure ?",
+    "category": "FAQ - 20. Questions générales",
+    "source_name": "Norme interbancaire Banque d'Algérie",
+    "source_url": "https://www.bank-of-algeria.dz/",
+    "reliability": "Haute",
+    "status": "Confirmé",
+    "relevance_wimpy": "Critique (Réponse directe RAG)"
+  }
+]

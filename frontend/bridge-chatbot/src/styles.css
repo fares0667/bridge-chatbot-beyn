@@ -1,0 +1,36 @@
+/* Tokens extraits directement de la maquette Figma Bridge (CDS) */
+:root {
+  --cds-bg-accent-dim: #ecf1fe;
+  --cds-bg-screen: #f7f7f7;
+  --cds-glass-main: rgba(255, 255, 255, 0.78);
+  --cds-glass-solid: #ffffff;
+  --cds-accent-600: #3965d1;
+  --cds-accent-25: rgba(44, 100, 227, 0.14);
+  --cds-text-primary: #18181b;
+  --cds-text-secondary: #52525b;
+  --cds-text-muted: #71717a;
+  --cds-border: rgba(24, 24, 27, 0.08);
+  --cds-radius-lg: 12px;
+  --cds-radius-xl: 16px;
+  --cds-radius-4xl: 28px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'TT Commons Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--cds-text-primary);
+  background: linear-gradient(
+    155deg,
+    var(--cds-bg-accent-dim) 0%,
+    var(--cds-bg-screen) 40%,
+    var(--cds-bg-accent-dim) 78%
+  );
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,49 +1,47 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { ActionCta, AskResponse, DataCard, HealthResponse, SourceItem } from '../models/chat.models';
 
-export interface DataCard {
-  type: 'balance' | 'monthly_spend' | 'categories';
-  label: string;
-  value: string;
-  subtitle: string;
-  breakdown?: { name: string; amount: string; percent: number }[];
-}
-
-export interface ActionCta {
-  label: string;
-  route: string;
-}
-
-export interface SourceItem {
-  score: number;
-  text: string;
-  source: string;
-  title: string;
-  category: string;
-}
-
-export interface AskResponse {
+export interface StreamMetaEvent {
   session_id: string;
   query: string;
   intent: string;
+  intent_source?: string;
   pii_masked: boolean;
+  pii_types?: string[];
   tenant_id: string;
   memory_backend: string;
-  answer: string;
+  analytics_mode?: string;
   data_card: DataCard | null;
   action_cta: ActionCta | null;
-  ollama_ready: boolean;
   sources: SourceItem[];
+}
+
+export interface StreamCallbacks {
+  onMeta: (meta: StreamMetaEvent) => void;
+  onToken: (token: string) => void;
+  onDone: (ollamaReady: boolean) => void;
+  onError: (err: unknown) => void;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ChatbotService {
-  private readonly apiUrl = 'http://127.0.0.1:8000';
+  private readonly apiUrl = environment.apiUrl;
 
   constructor(private readonly http: HttpClient) {}
 
-  ask(query: string, sessionId: string | null, userJwt?: string): Observable<AskResponse> {
+  health(): Observable<HealthResponse> {
+    return this.http.get<HealthResponse>(`${this.apiUrl}/health`);
+  }
+
+  ask(
+    query: string,
+    sessionId: string | null,
+    tenantId: string = environment.defaultTenant,
+    userJwt?: string
+  ): Observable<AskResponse> {
     let headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     if (userJwt) {
       headers = headers.set('Authorization', `Bearer ${userJwt}`);
@@ -52,7 +50,7 @@ export class ChatbotService {
       `${this.apiUrl}/rag/ask`,
       {
         query,
-        tenant_id: 'BRIDGE',
+        tenant_id: tenantId,
         session_id: sessionId,
         top_k: 4,
       },
@@ -60,7 +58,85 @@ export class ChatbotService {
     );
   }
 
-  resetSession(sessionId: string): Observable<{ status: string }> {
-    return this.http.delete<{ status: string }>(`${this.apiUrl}/rag/session/${sessionId}`);
+  async askStream(
+    query: string,
+    sessionId: string | null,
+    tenantId: string,
+    callbacks: StreamCallbacks,
+    signal?: AbortSignal,
+    userJwt?: string
+  ): Promise<void> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+    };
+    if (userJwt) {
+      headers['Authorization'] = `Bearer ${userJwt}`;
+    }
+
+    try {
+      const response = await fetch(`${this.apiUrl}/rag/ask/stream`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          query,
+          tenant_id: tenantId,
+          session_id: sessionId,
+          top_k: 4,
+        }),
+        signal,
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() ?? '';
+
+        for (const frame of frames) {
+          let eventName = 'message';
+          let dataRaw = '';
+          for (const line of frame.split('\n')) {
+            if (line.startsWith('event:')) {
+              eventName = line.slice(6).trim();
+            } else if (line.startsWith('data:')) {
+              dataRaw += line.slice(5).trim();
+            }
+          }
+          if (!dataRaw) continue;
+          const payload = JSON.parse(dataRaw);
+          if (eventName === 'meta') {
+            callbacks.onMeta(payload as StreamMetaEvent);
+          } else if (eventName === 'token') {
+            callbacks.onToken(payload.token ?? '');
+          } else if (eventName === 'done') {
+            callbacks.onDone(Boolean(payload.ollama_ready));
+          }
+        }
+      }
+    } catch (err) {
+      callbacks.onError(err);
+    }
+  }
+
+  resetSession(
+    sessionId: string,
+    tenantId: string = environment.defaultTenant
+  ): Observable<{ status: string }> {
+    const params = new HttpParams().set('tenant_id', tenantId);
+    return this.http.delete<{ status: string }>(
+      `${this.apiUrl}/rag/session/${encodeURIComponent(sessionId)}`,
+      { params }
+    );
   }
 }

@@ -1,19 +1,35 @@
+import logging
+
 import httpx
 
 from backend.rag.config import settings
 from backend.router.intent import Intent
 
+logger = logging.getLogger(__name__)
+
 
 class BridgeAnalyticsClient:
     """Client REST en lecture seule vers les endpoints Analytics Bridge.
 
-    Utilise USER_JWT_TOKEN (Authorization: Bearer) + BRIDGE_INTERNAL_API_KEY (X-Service-Key).
-    Si BRIDGE_API_BASE_URL n'est pas configuré, retourne des données mock réalistes pour le dev.
+    Fail-closed : si BRIDGE_API_BASE_URL est configuré sans JWT utilisateur
+    et que ALLOW_MOCK_ANALYTICS est False, ne renvoie JAMAIS de faux solde.
     """
 
     def __init__(self) -> None:
         self.base_url = (settings.bridge_api_base_url or "").rstrip("/")
         self.service_key = settings.bridge_internal_api_key or ""
+        self.allow_mock = settings.allow_mock_analytics
+        self._endpoint_map = {
+            Intent.ANALYTICS_BALANCE: "/api/v1/analytics/balance",
+            Intent.ANALYTICS_MONTHLY_SPEND: "/api/v1/analytics/monthly-spend",
+            Intent.ANALYTICS_CATEGORIES: "/api/v1/analytics/categories",
+        }
+
+    @property
+    def mode(self) -> str:
+        if self.base_url:
+            return "live"
+        return "mock" if self.allow_mock else "disabled"
 
     def _headers(self, user_jwt: str | None) -> dict[str, str]:
         headers: dict[str, str] = {"Accept": "application/json"}
@@ -23,31 +39,49 @@ class BridgeAnalyticsClient:
             headers["X-Service-Key"] = self.service_key
         return headers
 
-    def fetch(self, intent: Intent, user_jwt: str | None = None) -> dict:
-        if self.base_url and user_jwt:
-            endpoint_map = {
-                Intent.ANALYTICS_BALANCE: "/api/v1/analytics/balance",
-                Intent.ANALYTICS_MONTHLY_SPEND: "/api/v1/analytics/monthly-spend",
-                Intent.ANALYTICS_CATEGORIES: "/api/v1/analytics/categories",
-            }
-            path = endpoint_map.get(intent)
-            if path:
-                try:
-                    resp = httpx.get(
+    async def fetch(
+        self,
+        intent: Intent,
+        user_jwt: str | None = None,
+        client: httpx.AsyncClient | None = None,
+    ) -> dict:
+        if self.base_url:
+            if not user_jwt:
+                return {
+                    "mocked": False,
+                    "status": "auth_required",
+                }
+            path = self._endpoint_map.get(intent)
+            if not path:
+                return {"mocked": False, "status": "lookup_failed"}
+
+            try:
+                if client is not None:
+                    resp = await client.get(
                         f"{self.base_url}{path}",
                         headers=self._headers(user_jwt),
                         timeout=10.0,
                     )
-                    resp.raise_for_status()
-                    payload = resp.json()
-                    payload["mocked"] = False
-                    return payload
-                except Exception as exc:
-                    return {
-                        "error": str(exc),
-                        "mocked": False,
-                        "status": "lookup_failed",
-                    }
+                else:
+                    async with httpx.AsyncClient(timeout=10.0) as tmp:
+                        resp = await tmp.get(
+                            f"{self.base_url}{path}",
+                            headers=self._headers(user_jwt),
+                        )
+                resp.raise_for_status()
+                payload = resp.json()
+                payload["mocked"] = False
+                return payload
+            except Exception as exc:
+                logger.warning("Analytics lookup failed for %s: %s", intent.value, exc)
+                return {
+                    "error": str(exc),
+                    "mocked": False,
+                    "status": "lookup_failed",
+                }
+
+        if not self.allow_mock:
+            return {"mocked": False, "status": "auth_required"}
 
         return self._mock_response(intent)
 

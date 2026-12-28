@@ -215,6 +215,53 @@ L'application cible est développée en **Angular** (design Bridge bleu foncé, 
 
 ---
 
+## ADR-009 : Encodeur Unique DZiriBERT, Recherche Hybride Qdrant (Dense + Sparse RRF) et UI Angular 19 Modulaire
+
+* **Date :** 2026-12-27
+* **Statut :** `Accepté`
+* **Décideurs :** Étudiant ISIL, Équipe Technique Bridge/BEYN
+
+### Contexte et Problématique
+Le projet doit rester aligné sur la réalité linguistique algérienne (**Darija / Arabizi / Arabe / Français**) tout en garantissant une précision élevée sur les sigles bancaires (`SATIM`, `CIB`, `Edahabia`, `WimPay`, `RIB`), une isolation multi-tenant stricte, une faible latence perçue et une interface Angular 19 entièrement interactive.
+
+### Décision
+1. **Encodeur Dense Unique (`alger-ia/dziribert`) :** DZiriBERT assure à la fois la couche sémantique du **routeur d'intentions hybride** (avec garde-fous regex déterministes prioritaires) et les **vecteurs denses** indexés dans Qdrant (mean pooling normalisé L2, configurable via `EMBEDDING_MODEL`).
+2. **Recherche Hybride Qdrant (RRF) :** Les vecteurs denses DZiriBERT sont complétés par des **vecteurs sparses mots-clés déterministes** (BM25-like tokenisés FR/AR/Arabizi) fusionnés via **Reciprocal Rank Fusion (RRF)** avec un index payload sur `tenant_id`.
+3. **Ingestion Unifiée & Sécurité :** Script `--bootstrap-all` ingérant `bridge_faq.jsonl` et `WIMPY-KB/rag/*.jsonl` avec chunking préservant les blocs/tableaux Markdown, allowlist `tenant_id`, analytics **fail-closed** (`ALLOW_MOCK_ANALYTICS`), rate limiting, masquage PII étendu et streaming **SSE** (`POST /rag/ask/stream`).
+4. **Frontend Angular 19 Interactive :** Découpage en composants standalone modulaires (`sidebar`, `conversation-list`, `data-card`, `sources-panel`, `composer`, vues `Comptes & Cartes`, `Virements`, `Historique`), historique multi-conversations en `localStorage`, rendu Markdown sûr, support `dir="auto"` arabe/RTL et zéro contrôle décoratif inerte.
+
+### Conséquences
+* **Positives :** Cohérence linguistique algérienne de bout en bout, meilleur rappel exact sur les sigles monétiques, UX interactive et traçable (sources RAG dépliables), sécurité renforcée conforme Loi 18-07.
+* **Négatives / Mitigations :** Premier téléchargement du modèle DZiriBERT (~440 Mo) lors de l'exécution réelle ; mitigé par un lazy-loading et des mocks propres dans la suite `pytest`.
+
+---
+
+## ADR-010 : Architecture Agnostique aux Modèles (Adapters LLM & Embeddings par Tenant)
+
+* **Date :** 2026-12-27
+* **Statut :** `Accepté`
+* **Décideurs :** Étudiant ISIL, Équipe Produit BEYN
+
+### Contexte et Problématique
+En tant que solution **marque blanche** commercialisée auprès de plusieurs banques algériennes, il est impossible de présumer de l'infrastructure matérielle de chaque client (serveurs GPU dédiés avec vLLM, poste local CPU avec Ollama, passerelle API privée OpenAI-compatible, ou environnement très contraint sans LLM).
+
+### Décision
+1. **Adaptateurs LLM Interchangeables (`backend/rag/llm/providers.py`) :**
+   * `ollama` : exécution locale/privée (`/api/chat`, streaming & JSON).
+   * `openai_compatible` : compatible **vLLM, LM Studio, LiteLLM, OpenAI, Mistral, Groq** et passerelles privées bancaires (`/v1/chat/completions`, SSE `[DONE]`).
+   * `none` / `extractive` : mode zéro-LLM renvoyant les meilleurs extraits hybrides Qdrant.
+2. **Adaptateurs Embeddings Interchangeables (`backend/rag/embedder.py`) :**
+   * `huggingface` : **DZiriBERT** (`alger-ia/dziribert`) par défaut, ou tout modèle HF (`BAAI/bge-m3`, `multilingual-e5-*`).
+   * `openai_compatible` (`/v1/embeddings`), `ollama` (`/api/embed`), et `hash` (feature hashing ultra-léger sans PyTorch).
+3. **Surcharge par Tenant (`TENANT_PROFILES_PATH`) :** Un simple fichier JSON (voir `backend/tenants.example.json`) permet d'associer un provider, modèle, URL et variable d'env de clé API distincts à chaque banque (`BRIDGE`, `BNA`, `BEA`, `BDL`).
+4. **Garde-fou Qdrant :** Vérification explicite de la dimension des vecteurs denses à l'ouverture d'une collection existante afin d'éviter toute erreur silencieuse lors d'un changement de modèle.
+
+### Conséquences
+* **Positives :** Déploiement commercial flexible quelle que soit la taille de la banque cliente, zéro verrouillage fournisseur (*vendor lock-in*), aucun redéveloppement nécessaire pour changer de modèle.
+* **Négatives / Mitigations :** Un changement de modèle d'embedding de dimension différente impose une réindexation ou une nouvelle `COLLECTION_NAME` (désormais détecté clairement au démarrage).
+
+---
+
 ## 🔗 Liens vers les Autres Composants du Projet
 
 * Modélisation et implémentation de ces choix : **[[02-Architecture-et-Modules]]**

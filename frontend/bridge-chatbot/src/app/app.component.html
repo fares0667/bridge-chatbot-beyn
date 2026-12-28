@@ -1,231 +1,272 @@
 <div class="shell">
-  <!-- Left glass sidebar (Figma Bridge Navigation) -->
-  <aside class="nav-sidebar">
-    <div class="brand-row">
-      <div class="brand-lockup">
-        <svg class="brand-diamond" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.2" stroke-linejoin="round" />
-          <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
-          <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
-        </svg>
-        <span class="brand-name"><strong>Retail</strong>Banking</span>
-      </div>
-    </div>
-
-    <div class="nav-divider"></div>
-    <p class="nav-section">Général</p>
-    <nav class="nav-list">
-      <a class="nav-item active" href="javascript:void(0)">
-        <span class="nav-indicator"></span>
-        <span>Assistant</span>
-      </a>
-      <a class="nav-item" href="javascript:void(0)"><span>Comptes &amp; Cartes</span></a>
-      <a class="nav-item" href="javascript:void(0)"><span>Virements</span></a>
-      <a class="nav-item" href="javascript:void(0)"><span>Historique</span></a>
-    </nav>
-  </aside>
+  <!-- Left interactive navigation sidebar -->
+  <app-sidebar
+    [activeSection]="activeSection"
+    [tenantId]="selectedTenant"
+    (select)="switchSection($event)"
+  />
 
   <!-- Main right column -->
   <main class="main-col">
-    <!-- Top navbar -->
     <header class="topbar">
       <div class="breadcrumbs">
-        <span>Messagerie</span>
-      </div>
-      <div class="topbar-actions">
-        <button class="icon-btn" title="Afficher/Masquer les conversations" (click)="showConversations = !showConversations">
-          ☰
+        <span>{{ sectionTitle }}</span>
+        <button
+          type="button"
+          class="status-chip"
+          [class.online]="apiOnline"
+          (click)="checkHealth(); showToast(apiOnline ? 'API connectée.' : 'API hors ligne.', apiOnline ? 'success' : 'warning')"
+          title="Actualiser l'état du serveur"
+        >
+          <span class="status-dot" [class.offline-dot]="!apiOnline"></span>
+          {{ apiOnline ? (healthInfo?.analytics_mode === 'mock' ? 'API OK · Démo' : 'API connectée') : 'API hors ligne' }}
         </button>
-        <div class="avatar-pill">LD</div>
       </div>
-    </header>
 
-    <!-- Panels -->
-    <div class="panels">
-      <!-- Conversations panel (Figma W01/W02) -->
-      @if (showConversations) {
-        <section class="conv-panel">
-          <div class="conv-head">
-            <div class="conv-title-row">
-              <h2>Conversations</h2>
-            </div>
-            <button class="new-chat-btn" (click)="startNewChat()">+ Nouvelle discussion</button>
-            <input
-              type="text"
-              class="search-input"
-              placeholder="Rechercher"
-              [(ngModel)]="searchTerm"
-            />
-          </div>
+      <div class="topbar-actions">
+        @if (activeSection === 'assistant') {
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Afficher ou masquer les conversations"
+            title="Afficher/Masquer les conversations"
+            (click)="showConversations = !showConversations"
+          >
+            ☰
+          </button>
+        }
 
-          <div class="conv-list">
-            @if (hasMessages) {
-              <p class="conv-group-label">En cours</p>
-              <div class="conv-item active-conv">
-                <div class="conv-avatar-bot">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 3L21 12L12 21L3 12L12 3Z" stroke="#3965d1" stroke-width="2.2" />
-                    <circle cx="7" cy="12" r="1.8" fill="#3965d1" />
-                    <circle cx="17" cy="12" r="1.8" fill="#3965d1" />
-                  </svg>
-                </div>
-                <div class="conv-text">
-                  <div class="conv-name">{{ messages[0].text }}</div>
-                  <div class="conv-status"><span class="status-dot"></span> Avec l'assistant</div>
-                </div>
-              </div>
-            }
+        <div class="profile-wrap">
+          <button
+            type="button"
+            class="avatar-pill"
+            aria-label="Ouvrir le menu profil et banque"
+            (click)="profileOpen = !profileOpen"
+          >
+            {{ userInitials }}
+          </button>
 
-            <p class="conv-group-label">Précédentes</p>
-            @for (item of archivedConversations; track item.title) {
-              <div class="conv-item">
-                <div class="conv-avatar-initials">{{ item.initials }}</div>
-                <div class="conv-text">
-                  <div class="conv-name">{{ item.title }}</div>
-                  <div class="conv-meta">{{ item.meta }}</div>
-                </div>
-              </div>
-            }
-          </div>
-        </section>
-      }
-
-      <!-- Messaging panel -->
-      <section class="chat-panel">
-        @if (!hasMessages) {
-          <!-- V3 W01: Start state (greeting, centered composer, suggestion chips) -->
-          <div class="empty-state">
-            <div class="empty-col">
-              <div class="brand-mark-lg" aria-hidden="true">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.1" stroke-linejoin="round" />
-                  <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
-                  <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
-                </svg>
-              </div>
-              <h1 class="greeting">Bonjour {{ userName }}</h1>
-              <p class="subtitle">
-                Posez vos questions avec vos propres mots (français, darija ou arabizi). L'assistant répond en lecture seule et vous guide.
-              </p>
-
-              <form class="composer composer-centered" (ngSubmit)="sendMessage()">
-                <button type="button" class="attach-btn" title="Pièce jointe (bientôt)">+</button>
-                <input
-                  type="text"
-                  class="composer-input"
-                  placeholder="Écrivez votre question..."
-                  [(ngModel)]="draft"
-                  name="draft"
-                />
-                <button type="submit" class="send-btn" [disabled]="!draft.trim() || loading">↑</button>
-              </form>
-
-              <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
-
-              <div class="chips">
-                @for (chip of suggestions; track chip) {
-                  <button type="button" class="chip" (click)="sendMessage(chip)">
-                    {{ chip }}
+          @if (profileOpen) {
+            <div class="profile-menu" role="menu">
+              <div class="profile-name">{{ userName }} Mansouri</div>
+              <div class="profile-sub">Banque active (tenant)</div>
+              <div class="tenant-grid">
+                @for (tenant of availableTenants; track tenant) {
+                  <button
+                    type="button"
+                    class="tenant-btn"
+                    [class.active]="tenant === selectedTenant"
+                    (click)="selectTenant(tenant)"
+                  >
+                    {{ tenant }}
                   </button>
                 }
               </div>
+              <div class="menu-divider"></div>
+              <button type="button" class="menu-action danger" (click)="clearAllHistory()">
+                Effacer l'historique local
+              </button>
             </div>
-          </div>
-        } @else {
-          <!-- V3 W02 / W03: Active thread -->
-          <div class="chat-header">
-            <div class="chat-who">
-              <div class="brand-mark-sm" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.2" />
-                  <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
-                  <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
-                </svg>
-              </div>
-              <div>
-                <div class="assistant-title">Assistant</div>
-                <div class="assistant-sub">Réponses en lecture seule</div>
-              </div>
-            </div>
-            <div class="chat-status-pill">
-              <span class="status-dot"></span>
-              Avec l'assistant
-            </div>
-          </div>
+          }
+        </div>
+      </div>
+    </header>
 
-          <div class="thread">
-            <div class="thread-col">
-              @for (msg of messages; track $index) {
-                @if (msg.role === 'user') {
-                  <div class="msg-row msg-user">
-                    <div class="bubble-user">{{ msg.text }}</div>
-                    <div class="msg-time">{{ msg.time }}</div>
-                  </div>
-                } @else {
-                  <div class="msg-row msg-assistant">
-                    <div class="assistant-meta">
-                      <span class="assistant-label">Assistant</span>
-                      <span class="msg-time">{{ msg.time }}</span>
-                      @if (msg.piiMasked) {
-                        <span class="pii-tag">Données sensibles masquées</span>
-                      }
+    @if (ollamaWarning) {
+      <div class="banner warning">
+        Le moteur LLM configuré est indisponible : les réponses s'appuient uniquement sur les extraits hybrides Qdrant.
+        <button type="button" class="banner-close" (click)="ollamaWarning = false" aria-label="Fermer">×</button>
+      </div>
+    }
+
+    @if (toast) {
+      <div class="toast" [class]="'toast ' + toast.kind" role="status">
+        <span>{{ toast.message }}</span>
+        <button type="button" class="toast-close" (click)="toast = null" aria-label="Fermer la notification">×</button>
+      </div>
+    }
+
+    <div class="panels">
+      @if (activeSection === 'assistant') {
+        @if (showConversations) {
+          <app-conversation-list
+            [conversations]="conversations"
+            [activeId]="activeConversationId"
+            (newChat)="startNewChat()"
+            (selectConversation)="selectConversation($event)"
+            (deleteConversation)="deleteConversation($event)"
+          />
+        }
+
+        <section class="chat-panel">
+          @if (!hasMessages) {
+            <div class="empty-state">
+              <div class="empty-col">
+                <div class="brand-mark-lg" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.1" stroke-linejoin="round" />
+                    <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
+                    <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
+                  </svg>
+                </div>
+                <h1 class="greeting">Bonjour {{ userName }}</h1>
+                <p class="subtitle">
+                  Posez vos questions avec vos propres mots (français, العربية, darija ou arabizi). L'assistant répond en lecture seule et cite ses sources.
+                </p>
+
+                <app-composer
+                  [centered]="true"
+                  [loading]="loading"
+                  (send)="sendMessage($event)"
+                  (stop)="stopStreaming()"
+                />
+
+                <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
+
+                <div class="chips">
+                  @for (chip of suggestions; track chip) {
+                    <button type="button" class="chip" (click)="sendMessage(chip)">
+                      {{ chip }}
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          } @else {
+            <div class="chat-header">
+              <div class="chat-who">
+                <div class="brand-mark-sm" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="#3965d1" stroke-width="2.2" />
+                    <circle cx="6.2" cy="12" r="2" fill="#3965d1" />
+                    <circle cx="17.8" cy="12" r="2" fill="#3965d1" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="assistant-title">Assistant {{ selectedTenant }}</div>
+                  <div class="assistant-sub">DZiriBERT + Qdrant hybride · Lecture seule</div>
+                </div>
+              </div>
+              <button type="button" class="chat-status-pill" (click)="startNewChat()">
+                + Nouvelle discussion
+              </button>
+            </div>
+
+            <div class="thread" #threadContainer>
+              <div class="thread-col">
+                @for (msg of messages; track $index) {
+                  @if (msg.role === 'user') {
+                    <div class="msg-row msg-user">
+                      <div class="bubble-user" dir="auto">{{ msg.text }}</div>
+                      <div class="msg-time">{{ msg.time }}</div>
                     </div>
-                    <p class="assistant-text">{{ msg.text }}</p>
-
-                    <!-- Figma W02: Read-only Data Card -->
-                    @if (msg.dataCard) {
-                      <div class="data-card">
-                        <div class="data-label">{{ msg.dataCard.label }}</div>
-                        <div class="data-value">{{ msg.dataCard.value }}</div>
-                        <div class="data-sub">{{ msg.dataCard.subtitle }}</div>
-
-                        @if (msg.dataCard.breakdown?.length) {
-                          <div class="breakdown">
-                            @for (b of msg.dataCard.breakdown; track b.name) {
-                              <div class="breakdown-row">
-                                <span>{{ b.name }}</span>
-                                <strong>{{ b.amount }}</strong>
-                              </div>
-                            }
-                          </div>
+                  } @else {
+                    <div class="msg-row msg-assistant">
+                      <div class="assistant-meta">
+                        <span class="assistant-label">Assistant</span>
+                        <span class="msg-time">{{ msg.time }}</span>
+                        @if (msg.intentSource === 'dziribert') {
+                          <span class="router-tag">DZiriBERT</span>
+                        }
+                        @if (msg.piiMasked) {
+                          <span class="pii-tag">Données sensibles masquées</span>
                         }
                       </div>
-                    }
 
-                    <!-- Figma W03: Redirect CTA -->
-                    @if (msg.actionCta) {
-                      <button type="button" class="cta-btn" (click)="handleCta(msg.actionCta!)">
-                        {{ msg.actionCta.label }}
-                      </button>
-                    }
+                      <div class="assistant-body" dir="auto">
+                        @for (block of parseBlocks(msg.text); track $index) {
+                          @if (block.type === 'heading') {
+                            <h3 class="md-h">
+                              @for (seg of block.segments; track $index) {
+                                @if (seg.bold) { <strong>{{ seg.text }}</strong> }
+                                @else if (seg.code) { <code class="md-code">{{ seg.text }}</code> }
+                                @else { {{ seg.text }} }
+                              }
+                            </h3>
+                          } @else if (block.type === 'list') {
+                            <ul class="md-list">
+                              @for (item of block.items; track $index) {
+                                <li>
+                                  @for (seg of item; track $index) {
+                                    @if (seg.bold) { <strong>{{ seg.text }}</strong> }
+                                    @else if (seg.code) { <code class="md-code">{{ seg.text }}</code> }
+                                    @else { {{ seg.text }} }
+                                  }
+                                </li>
+                              }
+                            </ul>
+                          } @else {
+                            <p class="assistant-text">
+                              @for (seg of block.segments; track $index) {
+                                @if (seg.bold) { <strong>{{ seg.text }}</strong> }
+                                @else if (seg.code) { <code class="md-code">{{ seg.text }}</code> }
+                                @else { {{ seg.text }} }
+                              }
+                            </p>
+                          }
+                        }
+                      </div>
+
+                      @if (msg.dataCard) {
+                        <app-data-card
+                          [card]="msg.dataCard"
+                          (inspect)="switchSection('accounts')"
+                        />
+                      }
+
+                      @if (msg.actionCta) {
+                        <button type="button" class="cta-btn" (click)="handleCta(msg.actionCta!)">
+                          {{ msg.actionCta.label }} →
+                        </button>
+                      }
+
+                      @if (msg.sources?.length) {
+                        <app-sources-panel [sources]="msg.sources!" />
+                      }
+                    </div>
+                  }
+                }
+
+                @if (loading) {
+                  <div class="msg-row msg-assistant">
+                    <div class="typing">Recherche hybride Qdrant &amp; génération en cours…</div>
                   </div>
                 }
-              }
-
-              @if (loading) {
-                <div class="msg-row msg-assistant">
-                  <div class="typing">Recherche dans la base Bridge…</div>
-                </div>
-              }
+              </div>
             </div>
-          </div>
 
-          <div class="composer-wrap">
-            <form class="composer" (ngSubmit)="sendMessage()">
-              <button type="button" class="attach-btn" title="Pièce jointe (bientôt)">+</button>
-              <input
-                type="text"
-                class="composer-input"
-                placeholder="Écrivez votre question..."
-                [(ngModel)]="draft"
-                name="draft"
+            <div class="composer-wrap">
+              <app-composer
+                [loading]="loading"
+                (send)="sendMessage($event)"
+                (stop)="stopStreaming()"
               />
-              <button type="submit" class="send-btn" [disabled]="!draft.trim() || loading">↑</button>
-            </form>
-            <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
-          </div>
-        }
-      </section>
+              <p class="disclaimer">L'assistant informe et guide : il n'exécute aucune opération bancaire.</p>
+            </div>
+          }
+        </section>
+      } @else if (activeSection === 'accounts') {
+        <section class="chat-panel">
+          <app-accounts-view
+            (askAssistant)="askFromSecondaryView($event)"
+            (notify)="showToast($event, 'success')"
+          />
+        </section>
+      } @else if (activeSection === 'transfers') {
+        <section class="chat-panel">
+          <app-transfers-view
+            (askAssistant)="askFromSecondaryView($event)"
+            (notify)="showToast($event, 'success')"
+          />
+        </section>
+      } @else {
+        <section class="chat-panel">
+          <app-history-view
+            [conversations]="conversations"
+            (openConversation)="selectConversation($event)"
+          />
+        </section>
+      }
     </div>
   </main>
 </div>

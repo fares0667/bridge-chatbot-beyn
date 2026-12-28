@@ -1,0 +1,23 @@
+{
+  "BRIDGE": {
+    "llm_provider": "ollama",
+    "llm_model": "gemma3:4b",
+    "llm_base_url": "http://localhost:11434"
+  },
+  "BNA": {
+    "llm_provider": "openai_compatible",
+    "llm_model": "meta-llama/Llama-3.1-70B-Instruct",
+    "llm_base_url": "http://vllm.bna.internal:8000/v1",
+    "llm_api_key_env": "BNA_LLM_API_KEY"
+  },
+  "BEA": {
+    "llm_provider": "ollama",
+    "llm_model": "mistral:7b",
+    "llm_base_url": "http://ollama.bea.internal:11434"
+  },
+  "BDL": {
+    "llm_provider": "none",
+    "llm_model": "extractive",
+    "llm_base_url": ""
+  }
+}

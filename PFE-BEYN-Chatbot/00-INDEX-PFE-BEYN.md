@@ -75,11 +75,11 @@ La stack a été sélectionnée pour répondre à une double contrainte : **la r
 | :--- | :--- | :--- | :--- |
 | **Backend IA & Orchestration** | **Python (FastAPI)** | `^0.110.0` | Asynchrone natif, typage strict Pydantic, intégration fluide avec les écosystèmes LangChain / LlamaIndex et inférence NLP locale. |
 | **Simulateur Bancaire (Mock)** | **Java Spring Boot** *(ou FastAPI)* | `3.2.x` / `Python` | Standard incontournable chez BEYN et dans les banques partenaires algériennes. Reproduit fidèlement les microservices Core Banking. |
-| **Frontend Widget & Back-Office** | **React + TypeScript + Tailwind CSS** | `React 18+` | Composabilité modulaire du widget en marque blanche, typage strict pour la sécurité des données bancaires, vélocité UI. |
-| **Base Relationnelle & Sessions** | **PostgreSQL + Redis** | `PostgreSQL 16` / `Redis 7` | PostgreSQL pour les transactions et la séparation multi-tenant ; Redis pour les sessions éphémères et le TTL des codes OTP (3 min). |
-| **Base Vectorielle (Vector DB)** | **ChromaDB** | `^0.4.x` | Base vectorielle open-source, légère, facilement embarquable avec filtrage natif par métadonnées (`tenant_id`). |
-| **Sécurité & Guardrails** | **NeMo Guardrails / PII Regex** | Custom Engine | Anonymisation systématique des identifiants bancaires (RIB, CIB) avant tout appel LLM (Conformité Loi 18-07). |
-| **Conteneurisation & Déploiement** | **Docker & Docker Compose** | `Compose v2` | Reproductibilité parfaite de l'environnement complet lors de la soutenance universitaire et tests internes. |
+| **Frontend Widget & Vues** | **Angular 19 + TypeScript** | `19.x` | Architecture standalone modulaire (Assistant, Comptes & Cartes, Virements, Historique), streaming SSE, `dir="auto"` arabe/RTL et sources RAG dépliables. |
+| **Base Relationnelle & Sessions** | **Redis (avec fallback in-memory)** | `Redis 7` | Sessions conversationnelles TTL cloisonnées par `tenant_id` ; accès aux données personnelles uniquement via API REST Analytics en lecture seule. |
+| **Base Vectorielle (Vector DB)** | **Qdrant (hybride dense + sparse)** | `^1.12.x` | Vecteurs denses **DZiriBERT** (`alger-ia/dziribert`) + vecteurs sparses mots-clés BM25-like, fusion **RRF** et index payload `tenant_id`. |
+| **Sécurité & Guardrails** | **PII Sanitizer + Allowlist + Rate Limit** | Custom Engine | Masquage IBAN/RIB (espacé ou collé), carte 16 chiffres, NIN, téléphone DZ, email et PIN/CVV/OTP avant tout appel LLM (Conformité Loi 18-07). |
+| **Conteneurisation & Déploiement** | **Docker & Docker Compose** | `Compose v2` | Orchestration reproductible (Qdrant, Redis, FastAPI, Angular/Nginx). |
 
 ---
 
